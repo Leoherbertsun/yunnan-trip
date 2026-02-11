@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云南 · 8天7晚 深度游玩路书</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #f4f1ed 0%, #e8e2d9 100%);
+    min-height: 100vh;
+    color: #4a4540;
+    line-height: 1.7;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: linear-gradient(135deg, #8d9e8c 0%, #a8b5a2 50%, #c2b8a3 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 20px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; bottom: -2px; left: 0; right: 0;
+    height: 40px;
+    background: linear-gradient(135deg, #f4f1ed 0%, #e8e2d9 100%);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .hero h1 { font-size: 2.4rem; letter-spacing: 4px; margin-bottom: 10px; }
+  .hero .subtitle { font-size: 1.1rem; opacity: .85; }
+  .hero .route-tags { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .hero .route-tags span {
+    background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35);
+    border-radius: 20px; padding: 4px 16px; font-size: .9rem; backdrop-filter: blur(4px);
+  }
+
+  /* ===== Quick Nav ===== */
+  .quick-nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    max-width: 900px; margin: 30px auto 10px; padding: 0 16px;
+  }
+  .quick-nav a {
+    text-decoration: none;
+    background: #fff; border: 1px solid #e0e3e8; border-radius: 12px;
+    padding: 8px 18px; font-size: .88rem; color: #555;
+    transition: all .25s; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .quick-nav a:hover { background: #8d9e8c; color: #fff; border-color: #8d9e8c; transform: translateY(-2px); }
+
+  /* ===== Timeline Container ===== */
+  .timeline { max-width: 960px; margin: 30px auto 60px; padding: 0 20px; position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: 28px; top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(to bottom, #a8b5a2, #b5a89a, #c4b8a9);
+    border-radius: 2px;
+  }
+
+  /* ===== Day Card ===== */
+  .day-card {
+    position: relative; margin-bottom: 36px; margin-left: 60px;
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.07);
+    overflow: hidden; transition: box-shadow .3s;
+  }
+  .day-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+
+  /* timeline dot */
+  .day-card::before {
+    content: attr(data-day);
+    position: absolute; left: -46px; top: 18px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, #8d9e8c, #a8b5a2);
+    color: #fff; font-size: .7rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 4px #f4f1ed, 0 0 0 6px rgba(141,158,140,.35);
+    z-index: 1;
+  }
+
+  /* ===== Day Header (clickable) ===== */
+  .day-header {
+    padding: 20px 24px;
+    cursor: pointer; user-select: none;
+    display: flex; align-items: center; gap: 14px;
+    transition: background .2s;
+  }
+  .day-header:hover { background: #f7f4f0; }
+
+  .day-header .date-badge {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #8d9e8c, #a8b5a2);
+    color: #fff; text-align: center;
+    border-radius: 12px; padding: 8px 14px; min-width: 72px;
+  }
+  .day-header .date-badge .month { font-size: .7rem; opacity: .8; }
+  .day-header .date-badge .day-num { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+  .day-header .date-badge .weekday { font-size: .7rem; opacity: .8; }
+
+  .day-header .header-text { flex: 1; }
+  .day-header .header-text h2 { font-size: 1.2rem; color: #333; }
+  .day-header .header-text .day-summary { font-size: .85rem; color: #888; margin-top: 2px; }
+
+  .day-header .toggle-icon {
+    font-size: 1.3rem; color: #aaa; transition: transform .3s;
+    flex-shrink: 0;
+  }
+  .day-card.open .day-header .toggle-icon { transform: rotate(180deg); }
+
+  /* ===== Day Body ===== */
+  .day-body { max-height: 0; overflow: hidden; transition: max-height .5s ease; }
+  .day-card.open .day-body { max-height: 3000px; }
+  .day-body-inner { padding: 0 24px 24px; }
+
+  /* ===== Section Block ===== */
+  .section {
+    margin-bottom: 18px; padding: 16px 18px;
+    border-radius: 12px; border-left: 4px solid #a8b5a2;
+    background: #f5f3ef;
+  }
+  .section.transport  { border-left-color: #9aada1; background: #f2f5f2; }
+  .section.morning    { border-left-color: #d4c5a0; background: #faf7f0; }
+  .section.lunch      { border-left-color: #c9a9a6; background: #f9f3f2; }
+  .section.afternoon  { border-left-color: #a3b8a0; background: #f3f6f1; }
+  .section.evening    { border-left-color: #8e9aab; background: #f1f3f6; }
+  .section.hotel      { border-left-color: #c4a88c; background: #f8f4ef; }
+  .section.full-day   { border-left-color: #d4c5a0; background: #faf8f2; }
+
+  .section-title {
+    font-size: 1rem; font-weight: 700; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title .icon { font-size: 1.15rem; }
+
+  .section p { font-size: .9rem; margin-bottom: 4px; color: #444; }
+  .section ul { list-style: none; padding-left: 0; }
+  .section li {
+    font-size: .88rem; color: #555; margin-bottom: 6px;
+    padding-left: 18px; position: relative;
+  }
+  .section li::before {
+    content: "▸"; position: absolute; left: 0; color: #999; font-size: .8rem;
+  }
+
+  /* ===== Spot Tree ===== */
+  .spot-tree { margin-top: 8px; }
+  .spot-tree .spot {
+    background: #fff; border-radius: 10px; padding: 12px 16px;
+    margin-bottom: 10px; box-shadow: 0 1px 6px rgba(0,0,0,.05);
+    border: 1px solid #eee;
+  }
+  .spot .spot-name {
+    font-weight: 700; font-size: .95rem; color: #333;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .spot .spot-name .pin { color: #b8856c; }
+  .spot .spot-desc { font-size: .85rem; color: #666; margin-top: 4px; }
+  .spot .sub-spots {
+    margin-top: 8px; padding-left: 16px;
+    border-left: 2px dashed #ddd;
+  }
+  .spot .sub-spots .sub-spot {
+    font-size: .84rem; color: #666; margin-bottom: 5px;
+    padding-left: 12px; position: relative;
+  }
+  .spot .sub-spots .sub-spot::before {
+    content: "◦"; position: absolute; left: 0; color: #aaa;
+  }
+
+  /* ===== Tip Box ===== */
+  .tip {
+    background: #f0ebe2; border-radius: 8px; padding: 10px 14px;
+    font-size: .84rem; color: #7a6e5d; margin-top: 8px;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .tip .tip-icon { flex-shrink: 0; }
+
+  /* ===== Food Tag ===== */
+  .food-tag {
+    display: inline-block; background: #f2e8e5; color: #9a716a;
+    border-radius: 6px; padding: 2px 10px; margin: 2px 4px 2px 0;
+    font-size: .82rem;
+  }
+
+  /* ===== Expand All Button ===== */
+  .expand-all-btn {
+    display: block; margin: 0 auto 20px;
+    background: #fff; border: 2px solid #8d9e8c; color: #6b7d6a;
+    border-radius: 10px; padding: 10px 28px; font-size: .95rem;
+    cursor: pointer; transition: all .25s; font-weight: 600;
+  }
+  .expand-all-btn:hover { background: #8d9e8c; color: #fff; }
+
+  /* ===== Footer ===== */
+  .footer { text-align: center; padding: 30px; color: #aaa; font-size: .8rem; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.5rem; letter-spacing: 2px; }
+    .timeline::before { left: 18px; }
+    .day-card { margin-left: 44px; }
+    .day-card::before { left: -36px; width: 28px; height: 28px; font-size: .6rem; }
+    .day-header { padding: 14px 16px; flex-wrap: wrap; }
+    .day-header .date-badge { padding: 6px 10px; min-width: 60px; }
+    .day-body-inner { padding: 0 16px 16px; }
+    .section { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================== HERO ======================== -->
+<header class="hero">
+  <h1>🌿 云南 · 深度游玩路书</h1>
+  <p class="subtitle">西双版纳 + 石林 + 弥勒 + 抚仙湖 + 昆明 &nbsp;|&nbsp; 8天7晚</p>
+  <div class="route-tags">
+    <span>🌴 西双版纳</span>
+    <span>🪨 石林</span>
+    <span>♨️ 弥勒</span>
+    <span>🏖️ 抚仙湖</span>
+    <span>🌸 昆明</span>
+  </div>
+</header>
+
+<!-- ======================== QUICK NAV ======================== -->
+<nav class="quick-nav">
+  <a href="#day1">Day1 · 2/12 启程</a>
+  <a href="#day2">Day2 · 2/13 版纳</a>
+  <a href="#day3">Day3 · 2/14 植物园</a>
+  <a href="#day4">Day4 · 2/15 石林</a>
+  <a href="#day5">Day5 · 2/16 弥勒</a>
+  <a href="#day6">Day6 · 2/17 抚仙湖</a>
+  <a href="#day7">Day7 · 2/18 昆明</a>
+  <a href="#day8">Day8 · 2/19 返程</a>
+</nav>
+
+<button class="expand-all-btn" id="expandAllBtn" onclick="toggleAll()">📖 展开全部行程</button>
+
+<!-- ======================== TIMELINE ======================== -->
+<div class="timeline">
+
+  <!-- ==================== DAY 1 ==================== -->
+  <div class="day-card" data-day="D1" id="day1">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="date-badge">
+        <div class="month">2月</div>
+        <div class="day-num">12</div>
+        <div class="weekday">周四</div>
+      </div>
+      <div class="header-text">
+        <h2>✈️ 启程：飞往热带雨林</h2>
+        <div class="day-summary">宁波 → 西双版纳（经停茅台）| 入住酒店</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="day-body-inner">
+
+        <div class="section transport">
+          <div class="section-title"><span class="icon">✈️</span> 大交通</div>
+          <ul>
+            <li><strong>16:00</strong> — 从宁波出发前往机场</li>
+            <li><strong>18:05 - 23:25</strong> — 祥鹏航空 8L9638<br>
+                航线：宁波 → 西双版纳（经停茅台45分钟）</li>
+            <li><strong>23:25 - 00:30</strong> — 落地版纳，接机/打车前往酒店</li>
+          </ul>
+          <div class="tip">
+            <span class="tip-icon">⚠️</span>
+            <span>航班无免费餐食，建议自备干粮</span>
+          </div>
+        </div>
+
+        <div class="section hotel">
+          <div class="section-title"><span class="icon">🏨</span> 住宿</div>
+          <p><strong>西双版纳天源傣泰酒店</strong></p>
+          <p>办理入住，老人先休息。</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 2 ==================== -->
+  <div class="day-card" data-day="D2" id="day2">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="date-badge">
+        <div class="month">2月</div>
+        <div class="day-num">13</div>
+        <div class="weekday">周五</div>
+      </div>
+      <div class="header-text">
+        <h2>🌴 版纳：傣王御花园与星光夜市</h2>
+        <div class="day-summary">曼听公园 · 总佛寺 · 傣族园 · 星光夜市</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="day-body-inner">
+
+        <!-- 上午 -->
+        <div class="section morning">
+          <div class="section-title"><span class="icon">🌞</span> 上午：曼听公园 & 总佛寺 <small style="color:#aaa;font-weight:400">09:30 - 12:30</small></div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 曼听公园</div>
+              <div class="spot-desc">曾经的傣王御花园，历史悠久</div>
+              <div class="sub-spots">
+                <div class="sub-spot">🐘 大象表演 — 场次：10:30 / 14:50 / 16:30（建议看上午场）</div>
+                <div class="sub-spot">🌿 园内造景丰富，适合漫步打卡</div>
+              </div>
+            </div>
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 总佛寺</div>
+              <div class="spot-desc">与曼听公园相连，步行10分钟即达，建筑金碧辉煌，拍照极佳</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 午餐 -->
+        <div class="section lunch">
+          <div class="section-title"><span class="icon">🍜</span> 午餐</div>
+          <p>推荐：<span class="food-tag">傣味烧烤</span> <span class="food-tag">菠萝饭</span></p>
+        </div>
+
+        <!-- 下午 -->
+        <div class="section afternoon">
+          <div class="section-title"><span class="icon">🌤️</span> 下午：傣族园 & 曼远村 <small style="color:#aaa;font-weight:400">14:00 - 17:30</small></div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 傣族园</div>
+              <div class="spot-desc">体验泼水活动（记得带换洗衣服）</div>
+            </div>
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 曼远村 <span style="font-size:.75rem;color:#999;font-weight:400">（可选）</span></div>
+              <div class="spot-desc">《向往的生活》拍摄地，原生态傣族村落</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 晚上 -->
+        <div class="section evening">
+          <div class="section-title"><span class="icon">🌙</span> 晚上：星光夜市 <small style="color:#aaa;font-weight:400">18:00 - 21:00</small></div>
+          <div class="tip">
+            <span class="tip-icon">⚠️</span>
+            <span>请在 18:00 前到达星光夜市，否则人非常多！</span>
+          </div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 大金塔</div>
+              <div class="spot-desc">看日落，全景台打卡</div>
+            </div>
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 星光夜市</div>
+              <div class="spot-desc">购买民族服饰（便宜，不用从家里带太多衣服），拍写真</div>
+            </div>
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 六国水上市场</div>
+              <div class="spot-desc">购买东南亚各国特产</div>
+            </div>
+          </div>
+          <p style="margin-top:8px;">美食：<span class="food-tag">椰青咖喱虾</span> <span class="food-tag">夜市小吃</span></p>
+        </div>
+
+        <!-- 住宿 -->
+        <div class="section hotel">
+          <div class="section-title"><span class="icon">🏨</span> 住宿</div>
+          <p><strong>西双版纳天源傣泰酒店</strong></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 3 ==================== -->
+  <div class="day-card" data-day="D3" id="day3">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="date-badge">
+        <div class="month">2月</div>
+        <div class="day-num">14</div>
+        <div class="weekday">周六</div>
+      </div>
+      <div class="header-text">
+        <h2>🌿 版纳：全天畅游植物园</h2>
+        <div class="day-summary">中科院西双版纳热带植物园 · 全天游览</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="day-body-inner">
+
+        <!-- 全天 -->
+        <div class="section full-day">
+          <div class="section-title"><span class="icon">🌞</span> 全天：中科院西双版纳热带植物园 <small style="color:#aaa;font-weight:400">09:00 - 16:00</small></div>
+          <p>📏 距离市区约56公里，车程1小时</p>
+          <div class="tip">
+            <span class="tip-icon">💡</span>
+            <span>园区非常大，必须坐景区观光车！</span>
+          </div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 西区（重点推荐）</div>
+              <div class="spot-desc">比较开阔，可玩性高，适合家庭</div>
+              <div class="sub-spots">
+                <div class="sub-spot">🌴 棕榈林 — 热带风情浓郁</div>
+                <div class="sub-spot">🪷 王莲池 — 巨型莲叶，拍照圣地</div>
+                <div class="sub-spot">📸 适合全家拍照打卡</div>
+              </div>
+            </div>
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 东区</div>
+              <div class="spot-desc">主要是奇形怪状的热带雨林植物</div>
+              <div class="sub-spots">
+                <div class="sub-spot">🪨 绿石林 — 石上生林奇观</div>
+                <div class="sub-spot">🌳 热带雨林步道</div>
+              </div>
+            </div>
+          </div>
+          <div class="tip">
+            <span class="tip-icon">💡</span>
+            <span>如果体力有限，重点玩西区即可，内容足够玩一整天</span>
+          </div>
+        </div>
+
+        <!-- 晚上 -->
+        <div class="section evening">
+          <div class="section-title"><span class="icon">🌙</span> 晚上：市区休闲</div>
+          <p>晚餐推荐：<span class="food-tag">酸汤鱼</span></p>
+        </div>
+
+        <!-- 住宿 -->
+        <div class="section hotel">
+          <div class="section-title"><span class="icon">🏨</span> 住宿</div>
+          <p><strong>西双版纳天源傣泰酒店</strong></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 4 ==================== -->
+  <div class="day-card" data-day="D4" id="day4">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="date-badge">
+        <div class="month">2月</div>
+        <div class="day-num">15</div>
+        <div class="weekday">周日</div>
+      </div>
+      <div class="header-text">
+        <h2>🪨 转场：石林奇观 → 抵达弥勒</h2>
+        <div class="day-summary">高铁返昆 · 宜良烤鸭 · 石林风景区 · 弥勒入住</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="day-body-inner">
+
+        <!-- 上午交通 -->
+        <div class="section transport">
+          <div class="section-title"><span class="icon">🚄</span> 上午：高铁返昆 <small style="color:#aaa;font-weight:400">07:58 - 11:00</small></div>
+          <ul>
+            <li><strong>07:58 - 11:00</strong> — 高铁 C262：西双版纳 → 昆明南</li>
+          </ul>
+        </div>
+
+        <!--  取车 & 午餐 -->
+        <div class="section lunch">
+          <div class="section-title"><span class="icon">🚗</span> 中午：取车 & 午餐 <small style="color:#aaa;font-weight:400">11:00 - 12:30</small></div>
+          <ul>
+            <li><strong>11:00 - 12:30</strong> — 昆明南站取车（哈啰租车）</li>
+          </ul>
+          <p>午餐推荐（前往石林途经宜良）：<span class="food-tag">宜良烤鸭</span></p>
+        </div>
+
+        <!-- 下午 石林 -->
+        <div class="section afternoon">
+          <div class="section-title"><span class="icon">🌤️</span> 下午：石林风景区 <small style="color:#aaa;font-weight:400">13:30 - 16:30</small></div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 石林风景区</div>
+              <div class="spot-desc">游览喀斯特地貌奇观</div>
+              <div class="sub-spots">
+                <div class="sub-spot">🗿 阿诗玛石像 — 经典打卡点</div>
+                <div class="sub-spot">🪨 大石林 — 壮观石柱群</div>
+                <div class="sub-spot">🌿 小石林 — 精致幽静</div>
+              </div>
+            </div>
+          </div>
+          <div class="tip">
+            <span class="tip-icon">⚠️</span>
+            <span>景区路面不平，请提醒老人穿防滑舒适的鞋子，石林风大需备防风外套</span>
+          </div>
+        </div>
+
+        <!-- 傍晚 -->
+        <div class="section transport">
+          <div class="section-title"><span class="icon">🚗</span> 傍晚：前往弥勒 <small style="color:#aaa;font-weight:400">17:00 - 18:30</small></div>
+          <p>驾车前往弥勒市（约60公里）</p>
+        </div>
+
+        <!-- 晚上 -->
+        <div class="section evening">
+          <div class="section-title"><span class="icon">🌙</span> 晚上：入住 & 晚餐</div>
+          <p>晚餐推荐：<span class="food-tag">弥勒卤鸡米线</span>（推荐：竹园高鸡卤鸡米线）</p>
+        </div>
+
+        <!-- 住宿 -->
+        <div class="section hotel">
+          <div class="section-title"><span class="icon">🏨</span> 住宿</div>
+          <p><strong>弥勒维也纳酒店（湖泉店）</strong></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 5 ==================== -->
+  <div class="day-card" data-day="D5" id="day5">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="date-badge">
+        <div class="month">2月</div>
+        <div class="day-num">16</div>
+        <div class="weekday">周一</div>
+      </div>
+      <div class="header-text">
+        <h2>♨️ 弥勒：东风韵、红河水乡与温泉</h2>
+        <div class="day-summary">东风韵 · 红河水乡 · 湖泉生态园 · 泡温泉</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="day-body-inner">
+
+        <!-- 上午 -->
+        <div class="section morning">
+          <div class="section-title"><span class="icon">🌞</span> 上午：东风韵 <small style="color:#aaa;font-weight:400">09:30 - 12:00</small></div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 东风韵景区</div>
+              <div class="spot-desc">摩洛哥异国风情，拍照极佳</div>
+              <div class="sub-spots">
+                <div class="sub-spot">🏰 万花筒艺术馆 — 红砖城堡，标志性建筑</div>
+                <div class="sub-spot">🎡 风车 — 浪漫元素打卡</div>
+                <div class="sub-spot">💐 薰衣草古道 — 紫色花海漫步</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 午餐 -->
+        <div class="section lunch">
+          <div class="section-title"><span class="icon">🍜</span> 午餐</div>
+          <p>推荐：<span class="food-tag">当地彝族菜</span> <span class="food-tag">特色小吃</span></p>
+        </div>
+
+        <!-- 下午 -->
+        <div class="section afternoon">
+          <div class="section-title"><span class="icon">🌤️</span> 下午：红河水乡 & 湖泉生态园</div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 红河水乡 <small style="color:#aaa;font-weight:400">14:00 - 16:00</small></div>
+              <div class="spot-desc">城门打卡，看乌篷船，感受江南与红河风情的结合</div>
+            </div>
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 湖泉生态园 <small style="color:#aaa;font-weight:400">16:30 - 18:00</small></div>
+              <div class="spot-desc">散步吸氧，环境非常优美</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 晚上 -->
+        <div class="section evening">
+          <div class="section-title"><span class="icon">♨️</span> 晚上：泡温泉 <small style="color:#aaa;font-weight:400">19:00 - 21:00</small></div>
+          <p>弥勒是温泉之乡，回到酒店或在湖泉半山温泉享受温泉</p>
+          <div class="tip">
+            <span class="tip-icon">💡</span>
+            <span>记得带泳衣！</span>
+          </div>
+        </div>
+
+        <!-- 住宿 -->
+        <div class="section hotel">
+          <div class="section-title"><span class="icon">🏨</span> 住宿</div>
+          <p><strong>弥勒维也纳酒店（湖泉店）</strong></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 6 ==================== -->
+  <div class="day-card" data-day="D6" id="day6">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="date-badge">
+        <div class="month">2月</div>
+        <div class="day-num">17</div>
+        <div class="weekday">周二</div>
+      </div>
+      <div class="header-text">
+        <h2>🏖️ 抚仙湖：琉璃万顷 → 昆明花市</h2>
+        <div class="day-summary">抚仙湖环湖 · 明星鱼洞 · 红沙滩 · 斗南花市</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="day-body-inner">
+
+        <!-- 上午交通 -->
+        <div class="section transport">
+          <div class="section-title"><span class="icon">🚗</span> 上午：弥勒 → 抚仙湖 <small style="color:#aaa;font-weight:400">09:00 - 11:00</small></div>
+          <p>自驾前往抚仙湖（约110km）</p>
+        </div>
+
+        <!-- 中午 & 下午 -->
+        <div class="section afternoon">
+          <div class="section-title"><span class="icon">🌞</span> 中午 & 下午：抚仙湖环湖</div>
+          <p style="margin-bottom:10px">午餐必吃：<span class="food-tag">铜锅鱼</span> <span class="food-tag">洋芋饭</span></p>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 明星鱼洞</div>
+              <div class="spot-desc">体验划船</div>
+              <div class="sub-spots">
+                <div class="sub-spot">☕ "8芯咖啡" — 网红打卡咖啡店</div>
+              </div>
+            </div>
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 红沙滩</div>
+              <div class="spot-desc">仅晴天推荐去，阴天效果不好，位于广龙小镇附近</div>
+            </div>
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 太阳山小镇（东岸）</div>
+              <div class="spot-desc">很多欧式小房子</div>
+              <div class="sub-spots">
+                <div class="sub-spot">🌅 "汐岸会所" — 看夕阳绝佳点</div>
+              </div>
+            </div>
+          </div>
+          <div class="tip">
+            <span class="tip-icon">💡</span>
+            <span>网红S湾自驾路过即可，不必专门停留</span>
+          </div>
+        </div>
+
+        <!-- 傍晚交通 -->
+        <div class="section transport">
+          <div class="section-title"><span class="icon">🚗</span> 傍晚：抚仙湖 → 昆明斗南 <small style="color:#aaa;font-weight:400">17:00 - 18:30</small></div>
+          <p>驱车前往昆明</p>
+        </div>
+
+        <!-- 晚上 -->
+        <div class="section evening">
+          <div class="section-title"><span class="icon">🌙</span> 晚上：斗南花市 <small style="color:#aaa;font-weight:400">19:00 - 20:30</small></div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 斗南花市</div>
+              <div class="spot-desc">亚洲最大的鲜花交易市场，鲜花论斤卖！</div>
+              <div class="sub-spots">
+                <div class="sub-spot">💐 建议随便去市区吃点东西后再逛花市</div>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top:8px">晚餐：<span class="food-tag">烤豆腐</span>（花市周边）</p>
+        </div>
+
+        <!-- 住宿 -->
+        <div class="section hotel">
+          <div class="section-title"><span class="icon">🏨</span> 住宿</div>
+          <p><strong>云南省人大代表中心</strong></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 7 ==================== -->
+  <div class="day-card" data-day="D7" id="day7">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="date-badge">
+        <div class="month">2月</div>
+        <div class="day-num">18</div>
+        <div class="weekday">周三</div>
+      </div>
+      <div class="header-text">
+        <h2>🌸 昆明：海鸥、老街与历史</h2>
+        <div class="day-summary">滇池喂海鸥 · 昆明老街Citywalk · 南强街夜市</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="day-body-inner">
+
+        <!-- 上午 -->
+        <div class="section morning">
+          <div class="section-title"><span class="icon">🌞</span> 上午：滇池喂海鸥 <small style="color:#aaa;font-weight:400">09:00 - 12:00</small></div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 海埂大坝</div>
+              <div class="spot-desc">昆明冬季限定浪漫 — 喂红嘴鸥</div>
+              <div class="sub-spots">
+                <div class="sub-spot">🐦 一大早去喂海鸥（红嘴鸥），昆明冬季必体验</div>
+                <div class="sub-spot">🌊 环滇池散步</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 午餐 -->
+        <div class="section lunch">
+          <div class="section-title"><span class="icon">🍜</span> 午餐</div>
+          <p>推荐：<span class="food-tag">三碗豆花米线</span> <span class="food-tag">端仕小锅</span></p>
+        </div>
+
+        <!-- 下午 -->
+        <div class="section afternoon">
+          <div class="section-title"><span class="icon">🌤️</span> 下午：昆明老街 Citywalk <small style="color:#aaa;font-weight:400">14:00 - 17:00</small></div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 昆明老街</div>
+              <div class="spot-desc">历史文化街区漫步</div>
+              <div class="sub-spots">
+                <div class="sub-spot">🏛️ 酒杯楼 — 独特弧形建筑</div>
+                <div class="sub-spot">📚 东方书店 — 文艺打卡</div>
+                <div class="sub-spot">🎵 聂耳故居 — 纪念国歌作曲家</div>
+                <div class="sub-spot">🏘️ 马家大院 — 传统民居</div>
+              </div>
+            </div>
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 黄公东街</div>
+              <div class="spot-desc">适合拍照打卡</div>
+            </div>
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 云南大学 <span style="font-size:.75rem;color:#999;font-weight:400">（如有时间）</span></div>
+              <div class="spot-desc">逛逛校园</div>
+              <div class="sub-spots">
+                <div class="sub-spot">🏛️ 至公堂 — 科举文化古迹</div>
+                <div class="sub-spot">🏫 会泽院 — 标志性历史建筑</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 晚上 -->
+        <div class="section evening">
+          <div class="section-title"><span class="icon">🌙</span> 晚上：南强街夜市 <small style="color:#aaa;font-weight:400">17:30 - 20:00</small></div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 南强街夜市</div>
+              <div class="spot-desc">昆明最热闹的美食夜市街</div>
+              <div class="sub-spots">
+                <div class="sub-spot">🦐 一口虾滑 — 热门小吃</div>
+                <div class="sub-spot">🧀 黄油乳扇 — 云南特色</div>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top:8px">正餐推荐：<span class="food-tag">我在老街等你菌火锅</span></p>
+          <div class="tip">
+            <span class="tip-icon">⚠️</span>
+            <span>体验云南菌子火锅，务必煮熟再吃！</span>
+          </div>
+        </div>
+
+        <!-- 住宿 -->
+        <div class="section hotel">
+          <div class="section-title"><span class="icon">🏨</span> 住宿</div>
+          <p><strong>云南省人大代表中心</strong></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 8 ==================== -->
+  <div class="day-card" data-day="D8" id="day8">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="date-badge">
+        <div class="month">2月</div>
+        <div class="day-num">19</div>
+        <div class="weekday">周四</div>
+      </div>
+      <div class="header-text">
+        <h2>🏠 返程：晨游翠湖 → 回家</h2>
+        <div class="day-summary">翠湖公园 · 还车 · 飞回宁波</div>
+      </div>
+      <div class="toggle-icon">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="day-body-inner">
+
+        <!-- 上午 -->
+        <div class="section morning">
+          <div class="section-title"><span class="icon">🌞</span> 上午：翠湖公园 <small style="color:#aaa;font-weight:400">08:30 - 10:00</small></div>
+          <div class="spot-tree">
+            <div class="spot">
+              <div class="spot-name"><span class="pin">📍</span> 翠湖公园</div>
+              <div class="spot-desc">感受昆明的慢生活，晨间漫步</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 还车 -->
+        <div class="section transport">
+          <div class="section-title"><span class="icon">🚗</span> 上午：前往机场 & 还车 <small style="color:#aaa;font-weight:400">10:00 - 11:00</small></div>
+          <ul>
+            <li>自驾前往昆明长水机场</li>
+            <li><strong>11:00前</strong> 完成还车（哈啰租车）</li>
+          </ul>
+        </div>
+
+        <!-- 起飞 -->
+        <div class="section transport">
+          <div class="section-title"><span class="icon">✈️</span> 下午：返程 <small style="color:#aaa;font-weight:400">13:10 - 15:55</small></div>
+          <ul>
+            <li><strong>13:10 - 15:55</strong> — 东方航空 MU5454<br>
+                航线：昆明 → 宁波</li>
+            <li>餐饮：机上含茶点</li>
+            <li><strong>15:55</strong> — 抵达宁波，结束愉快的云南之旅 🎉</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- /timeline -->
+
+<footer class="footer">
+  🌿 云南 · 西双版纳 + 石林 + 弥勒 + 抚仙湖 + 昆明 &nbsp;|&nbsp; 8天7晚 深度游玩路书
+</footer>
+
+<script>
+  function toggleDay(header) {
+    header.closest('.day-card').classList.toggle('open');
+  }
+
+  let allExpanded = false;
+  function toggleAll() {
+    allExpanded = !allExpanded;
+    document.querySelectorAll('.day-card').forEach(card => {
+      card.classList.toggle('open', allExpanded);
+    });
+    document.getElementById('expandAllBtn').textContent =
+      allExpanded ? '📕 收起全部行程' : '📖 展开全部行程';
+  }
+
+  // Auto open first day
+  document.querySelector('.day-card')?.classList.add('open');
+</script>
+</body>
+</html>
